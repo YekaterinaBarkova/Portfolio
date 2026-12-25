@@ -203,6 +203,19 @@
   .modal-link { color: var(--accent2); text-decoration: none; }
   .modal-link:hover { text-decoration: underline; }
 
+  /* Резюме */
+  .resume-btn { height: 40px; padding: 0 18px; border-radius: 20px; border: 1px solid rgba(124,107,255,0.45); background: rgba(124,107,255,0.14); color: #fff; font: 600 0.85rem 'DM Sans', sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; transition: all 0.2s; }
+  .resume-btn:hover { background: var(--accent); border-color: var(--accent); }
+  .resume-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cv-list { position: relative; margin: 6px 0 20px; padding-left: 20px; }
+  .cv-list::before { content: ''; position: absolute; left: 4px; top: 8px; bottom: 24px; width: 1px; background: linear-gradient(var(--accent), rgba(56,189,248,0.25)); }
+  .cv-row { position: relative; display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding-bottom: 13px; line-height: 1.4; }
+  .cv-row::before { content: ''; position: absolute; left: -20px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #161e2e; border: 2px solid var(--accent); box-sizing: border-box; }
+  .cv-row.now::before { background: var(--accent2); border-color: var(--accent2); }
+  .cv-years { color: var(--accent2); font-size: 0.78rem; font-weight: 600; padding-top: 1px; white-space: nowrap; }
+  .cv-role { color: #fff; font-weight: 600; font-size: 0.9rem; }
+  @media (max-width: 480px) { .cv-row { grid-template-columns: 1fr; gap: 1px; } }
+
   /* Metric pills in modal */
   .metric-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .metric-pill { background: rgba(124,107,255,0.1); border: 1px solid rgba(124,107,255,0.2); border-radius: 20px; padding: 3px 11px; font-size: 0.78rem; color: var(--text-main); font-weight: 600; }
@@ -596,6 +609,7 @@
           <a class="contact-btn" href="mailto:yekaterina.barkova@gmail.com" title="Email">
             <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
           </a>
+          <button class="resume-btn" type="button" onclick="openModal('resume')"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Резюме</button>
         </div>
       </div>
     </div>
@@ -1099,6 +1113,29 @@
 </div>
 
 <!-- ══ TASK MODALS ══ -->
+<div class="modal-overlay" id="modal-resume">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="modal-title">Профессиональный опыт</div></div>
+      <button class="modal-close" onclick="closeModal('resume')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="cv-list">
+        <div class="cv-row now"><div class="cv-years">2025 — сейчас</div><div class="cv-role">Методолог образовательных проектов</div></div>
+        <div class="cv-row"><div class="cv-years">2023 — 2025</div><div class="cv-role">Методолог онлайн-курсов</div></div>
+        <div class="cv-row"><div class="cv-years">2022 — 2023</div><div class="cv-role">Руководитель онлайн-обучения</div></div>
+        <div class="cv-row"><div class="cv-years">2021 — 2022</div><div class="cv-role">Методист онлайн-курсов</div></div>
+        <div class="cv-row"><div class="cv-years">2017 — 2021</div><div class="cv-role">Литературный редактор</div></div>
+        <div class="cv-row"><div class="cv-years">2015 — 2016</div><div class="cv-role">Директор по проектам</div></div>
+        <div class="cv-row"><div class="cv-years">2013 — 2014</div><div class="cv-role">Начальник отдела корпоративной культуры</div></div>
+        <div class="cv-row"><div class="cv-years">2010 — 2014</div><div class="cv-role">Бизнес-тренер</div></div>
+        <div class="cv-row"><div class="cv-years">2007 — 2010</div><div class="cv-role">Тренер учебного курса</div></div>
+      </div>
+      <a class="resume-btn" href="Barkova_Resume.pdf" target="_blank"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Открыть полное резюме (PDF)</a>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="modal-task-research">
   <div class="modal">
     <div class="modal-head"><div class="modal-title">🔍 Исследования</div><button class="modal-close" onclick="closeModal('task-research')">✕</button></div>
